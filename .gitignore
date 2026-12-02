@@ -1,0 +1,12 @@
+cd "D:\Insta Automation\reel-bot"
+@"
+.env
+venv/
+.venv/
+__pycache__/
+*.pyc
+snippet.png
+today.json
+output/frame.png
+output/reel.mp4
+"@ | Set-Content .gitignore -Encoding ascii

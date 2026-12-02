@@ -1,0 +1,5 @@
+{
+  "code": "# Guess the output\n\nx = 5\ny = x > 3\nz = x == 5\nprint(y + z)",
+  "caption": "Can you guess the output? 🐍",
+  "hashtags": "#python #coding #learnpython"
+}
