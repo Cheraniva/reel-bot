@@ -1,0 +1,74 @@
+name: Daily Reel
+
+on:
+  schedule:
+    - cron: "30 3 * * *"        # 03:30 UTC = 09:00 IST
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: "Dry run (build the video, do not post)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-reel
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      GITHUB_REPO: ${{ github.repository }}
+      GITHUB_BRANCH: main
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Install Python packages
+        run: |
+          pip install -r requirements.txt
+          if grep -qi playwright requirements.txt; then playwright install --with-deps chromium; fi
+
+      - name: Generate snippet
+        run: python generate_snippet.py
+
+      - name: Render screenshot
+        run: python render_screenshot.py
+
+      - name: Make reel
+        run: python make_reel.py snippet.png
+
+      - name: Publish video to the repo (Instagram downloads it from here)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output
+          git diff --cached --quiet || git commit -m "reel $(date -u +%F)"
+          git pull --rebase origin main
+          git push origin main
+
+      - name: Post to Instagram
+        run: python post_reel.py ${{ inputs.dry && '--dry' || '' }}
+
+      - name: Save posting history
+        if: always()
+        run: |
+          git add posted.json
+          git diff --cached --quiet || git commit -m "log post $(date -u +%F)"
+          git pull --rebase origin main
+          git push origin main
