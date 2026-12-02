@@ -9,4 +9,5 @@ snippet.png
 today.json
 output/frame.png
 output/reel.mp4
-"@ | Set-Content .gitignore -Encoding ascii
+"@ | Set-Content .gitignore -Encoding asciiframe.png
+snippet_raw.png
