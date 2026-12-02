@@ -27,6 +27,10 @@ jobs:
       IG_USER_ID: ${{ secrets.IG_USER_ID }}
       GITHUB_REPO: ${{ github.repository }}
       GITHUB_BRANCH: main
+      PYTHONUNBUFFERED: "1"
+      PYTHONIOENCODING: utf-8
+      # empty on scheduled runs, so they post for real
+      DRY_FLAG: ${{ inputs.dry && '--dry' || '' }}
 
     steps:
       - uses: actions/checkout@v4
@@ -35,6 +39,11 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
+
+      - name: Set up git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
       - name: Install ffmpeg
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
@@ -53,22 +62,36 @@ jobs:
       - name: Make reel
         run: python make_reel.py snippet.png
 
+      - name: Save images for debugging
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug-images
+          path: |
+            snippet.png
+            snippet_raw.png
+            output/frame.png
+          if-no-files-found: ignore
+          retention-days: 3
+
       - name: Publish video to the repo (Instagram downloads it from here)
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add output
           git diff --cached --quiet || git commit -m "reel $(date -u +%F)"
-          git pull --rebase origin main
+          git pull --rebase --autostash origin main
           git push origin main
 
       - name: Post to Instagram
-        run: python post_reel.py ${{ inputs.dry && '--dry' || '' }}
+        run: python post_reel.py $DRY_FLAG
 
       - name: Save posting history
         if: always()
         run: |
-          git add posted.json
-          git diff --cached --quiet || git commit -m "log post $(date -u +%F)"
-          git pull --rebase origin main
-          git push origin main
+          if [ -f posted.json ]; then
+            git add posted.json
+            git diff --cached --quiet || git commit -m "log post $(date -u +%F)"
+            git pull --rebase --autostash origin main
+            git push origin main
+          else
+            echo "No posted.json yet, nothing to save."
+          fi
