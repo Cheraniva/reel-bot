@@ -1,0 +1,9 @@
+[
+  {
+    "date": "2026-12-03",
+    "code": "# Guess the output\n\na = [1, 2, 3]\nb = a\na += [4, 5]\nprint(len(b))",
+    "caption": "Can you guess the length of b? 🤔 Drop your answer in the comments!",
+    "output": "5",
+    "media_id": "18472066228190930"
+  }
+]
