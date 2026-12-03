@@ -1,13 +1,12 @@
-cd "D:\Insta Automation\reel-bot"
-@"
 .env
 venv/
 .venv/
 __pycache__/
 *.pyc
 snippet.png
+snippet_raw.png
+snippet_tmp.png
 today.json
+frame.png
 output/frame.png
 output/reel.mp4
-"@ | Set-Content .gitignore -Encoding asciiframe.png
-snippet_raw.png
