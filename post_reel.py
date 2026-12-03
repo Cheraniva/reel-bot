@@ -1,10 +1,13 @@
 from dotenv import load_dotenv
 load_dotenv()
 
+
 import os, sys, json, time, datetime, requests
+
 
 DRY = "--dry" in sys.argv          # check everything, but don't post
 FORCE = "--force" in sys.argv      # allow a second post on the same day
+
 
 API = "https://graph.facebook.com/v26.0"    # Unified Login host; use the version your dashboard shows
 TOKEN = os.environ.get("IG_TOKEN", "").strip()
@@ -12,22 +15,28 @@ IG_ID = os.environ.get("IG_USER_ID", "").strip()
 REPO = os.environ.get("GITHUB_REPO", "").strip()      # e.g. yourname/reel-bot
 BRANCH = os.environ.get("GITHUB_BRANCH", "main")
 
+
 today = datetime.date.today()
 # the dated file name avoids stale cached copies of the video
 VIDEO_URL = os.environ.get("VIDEO_URL") or (
     f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/output/reel_{today}.mp4" if REPO else None)
 
+
 HEAD = {"Authorization": f"Bearer {TOKEN}"} if TOKEN else {}
+
 
 data = json.load(open("today.json", encoding="utf-8-sig"))
 CAPTION = f"{data['caption']}\n\n{data['hashtags']}"
 ANSWER = data.get("output", "")
 
+
 history = json.load(open("posted.json", encoding="utf-8")) if os.path.exists("posted.json") else []
+
 
 
 def fail(msg):
     sys.exit(f"ERROR: {msg}")
+
 
 
 def call(method, path, **kw):
@@ -41,6 +50,7 @@ def call(method, path, **kw):
     return j
 
 
+
 # ---------- basic checks ----------
 if not VIDEO_URL:
     fail("Set GITHUB_REPO=username/repo in .env (or VIDEO_URL=...)")
@@ -48,6 +58,7 @@ if not TOKEN:
     fail("IG_TOKEN missing in .env")
 if not FORCE and not DRY and any(h.get("date") == str(today) for h in history):
     fail("Already posted today. Use --force to post again.")
+
 
 # ---------- make sure we have the numeric Instagram ID ----------
 if not IG_ID.isdigit():
@@ -63,8 +74,10 @@ if not IG_ID.isdigit():
     except RuntimeError as e:
         fail(f"Could not look up the Instagram ID: {e}")
 
+
 print("\nVideo URL:", VIDEO_URL)
 print("Caption:\n" + CAPTION + "\n")
+
 
 # ---------- connection check ----------
 try:
@@ -72,6 +85,7 @@ try:
     print("Connected as:", me.get("username"))
 except RuntimeError as e:
     fail(f"Token or ID problem: {e}")
+
 
 # ---------- the video must be publicly reachable ----------
 ok = False
@@ -90,9 +104,11 @@ for i in range(6):
 if not ok:
     fail("Video URL is not public or not pushed yet. Push output/reel_<date>.mp4 to a PUBLIC repo.")
 
+
 if DRY:
     print("\nDRY RUN OK, nothing was posted.")
     sys.exit(0)
+
 
 # ---------- 1. create the media container ----------
 container = None
@@ -112,6 +128,7 @@ if not container:
     fail("Could not create the media container.")
 print("Container:", container)
 
+
 # ---------- 2. wait for processing ----------
 for _ in range(60):
     time.sleep(5)
@@ -125,9 +142,11 @@ for _ in range(60):
 else:
     fail("Timed out waiting for processing.")
 
+
 # ---------- 3. publish ----------
 media_id = call("POST", f"{IG_ID}/media_publish", data={"creation_id": container})["id"]
 print("PUBLISHED. Media ID:", media_id)
+
 
 # ---------- 4. log immediately (so the next snippet is never a repeat) ----------
 history.append({
@@ -136,9 +155,4 @@ history.append({
 })
 json.dump(history, open("posted.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
-# ---------- 5. first comment with the answer (optional) ----------
-try:
-    call("POST", f"{media_id}/comments", data={"message": f"Answer: {ANSWER} ✅"})
-    print("Answer comment added.")
-except Exception as e:
-    print("Could not add the comment (needs instagram_manage_comments):", e)
+print("Done. No comment added.")
