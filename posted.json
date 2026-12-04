@@ -5,5 +5,12 @@
     "caption": "Can you guess the length of b? 🤔 Drop your answer in the comments!",
     "output": "5",
     "media_id": "18472066228190930"
+  },
+  {
+    "date": "2026-12-04",
+    "code": "# Guess the output\n\nx = \"5\"\ny = 3\nprint(x * y)",
+    "caption": "What happens when you multiply a string by an integer? Drop your guess in the comments! 🔮",
+    "output": "555",
+    "media_id": "18161641429453588"
   }
 ]
