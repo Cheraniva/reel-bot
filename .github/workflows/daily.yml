@@ -1,12 +1,14 @@
+
 name: Daily Reel
 
 on:
   schedule:
-    - cron: "30 11 * * *"       # 11:30 UTC = 17:00 IST (5:00 PM)
+    - cron: "30 11 * * *"  # Every day at 5:00 PM IST
+
   workflow_dispatch:
     inputs:
       dry:
-        description: "Dry run (build the video, do not post)"
+        description: "Dry run (build video, do not post)"
         type: boolean
         default: true
 
@@ -21,6 +23,7 @@ jobs:
   post:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       IG_TOKEN: ${{ secrets.IG_TOKEN }}
@@ -29,7 +32,6 @@ jobs:
       GITHUB_BRANCH: main
       PYTHONUNBUFFERED: "1"
       PYTHONIOENCODING: utf-8
-      # empty on scheduled runs, so they post for real
       DRY_FLAG: ${{ inputs.dry && '--dry' || '' }}
 
     steps:
@@ -74,7 +76,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 3
 
-      - name: Publish video to the repo (Instagram downloads it from here)
+      - name: Publish video to the repo
         run: |
           git add output
           git diff --cached --quiet || git commit -m "reel $(date -u +%F)"
