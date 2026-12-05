@@ -12,5 +12,12 @@
     "caption": "What happens when you multiply a string by an integer? Drop your guess in the comments! 🔮",
     "output": "555",
     "media_id": "18161641429453588"
+  },
+  {
+    "date": "2026-12-05",
+    "code": "# Guess the output\n\na = True\nb = False\nprint(a + b * 2)",
+    "caption": "Can you solve this boolean math trick? 🧠 Drop your answer in the comments!",
+    "output": "1",
+    "media_id": "18111875372211216"
   }
 ]
