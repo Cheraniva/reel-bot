@@ -3,7 +3,8 @@ name: Daily Reel
 
 on:
   schedule:
-    - cron: "30 11 * * *"  # Every day at 5:00 PM IST
+    - cron: "0 17 * * *"
+      timezone: "Asia/Kolkata"
 
   workflow_dispatch:
     inputs:
