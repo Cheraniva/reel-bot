@@ -19,5 +19,12 @@
     "caption": "Can you solve this boolean math trick? 🧠 Drop your answer in the comments!",
     "output": "1",
     "media_id": "18111875372211216"
+  },
+  {
+    "date": "2026-12-07",
+    "code": "# Guess the output\n\nx = [1, 2]\ny = x\nx = x + [3]\nprint(len(y))",
+    "caption": "Does y get updated too? Drop your answer in the comments! 🧠",
+    "output": "2",
+    "media_id": "18149815318596532"
   }
 ]
