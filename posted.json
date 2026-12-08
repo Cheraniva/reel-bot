@@ -26,5 +26,12 @@
     "caption": "Does y get updated too? Drop your answer in the comments! 🧠",
     "output": "2",
     "media_id": "18149815318596532"
+  },
+  {
+    "date": "2026-12-08",
+    "code": "# Guess the output\n\na = 0.1 + 0.2\nb = 0.3\nprint(a == b)",
+    "caption": "Will this evaluate to True or False? Drop your guess in the comments! 🤔",
+    "output": "False",
+    "media_id": "17968328859218324"
   }
 ]
