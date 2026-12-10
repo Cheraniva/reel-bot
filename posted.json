@@ -33,5 +33,12 @@
     "caption": "Will this evaluate to True or False? Drop your guess in the comments! 🤔",
     "output": "False",
     "media_id": "17968328859218324"
+  },
+  {
+    "date": "2026-12-10",
+    "code": "# Guess the output\n\nx = 10\ny = 3\nprint(x // y == x / y)",
+    "caption": "Will this division trick evaluate to True or False? Drop your guess below! 🤔",
+    "output": "False",
+    "media_id": "18474543328190173"
   }
 ]
