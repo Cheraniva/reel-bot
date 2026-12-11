@@ -40,5 +40,12 @@
     "caption": "Will this division trick evaluate to True or False? Drop your guess below! 🤔",
     "output": "False",
     "media_id": "18474543328190173"
+  },
+  {
+    "date": "2026-12-11",
+    "code": "# Guess the output\n\nx = \"Python\"\ny = x[1:4]\nz = y[::-1]\nprint(z)",
+    "caption": "Can you decode this string slice? Drop your guess in the comments! 🧩",
+    "output": "hty",
+    "media_id": "17947949970093492"
   }
 ]
