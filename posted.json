@@ -47,5 +47,12 @@
     "caption": "Can you decode this string slice? Drop your guess in the comments! 🧩",
     "output": "hty",
     "media_id": "17947949970093492"
+  },
+  {
+    "date": "2026-12-12",
+    "code": "# Guess the output\n\nx = [\"a\", \"b\"]\ny = x\nx.append(x)\nprint(len(y[2]))",
+    "caption": "Can you guess what this prints? Drop your answer in the comments! 🧠",
+    "output": "3",
+    "media_id": "18117737894611993"
   }
 ]
