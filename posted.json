@@ -54,5 +54,12 @@
     "caption": "Can you guess what this prints? Drop your answer in the comments! 🧠",
     "output": "3",
     "media_id": "18117737894611993"
+  },
+  {
+    "date": "2026-12-13",
+    "code": "# Guess the output\n\na = 3\nb = 2\nprint(a ** b == b ** a)",
+    "caption": "Can you guess what this prints? Drop your answer below! 🤔",
+    "output": "False",
+    "media_id": "18118815638612877"
   }
 ]
