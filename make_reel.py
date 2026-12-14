@@ -1,4 +1,4 @@
-import os, sys, glob, shutil, subprocess, datetime, wave, math, struct, tempfile
+import os, sys, glob, shutil, subprocess, datetime, wave, math, struct, tempfile, json, random
 from PIL import Image, ImageDraw
 
 
@@ -9,37 +9,51 @@ ICON = sys.argv[2] if len(sys.argv) > 2 else None   # optional, auto-detected if
 OUT_DIR = "output"
 os.makedirs(OUT_DIR, exist_ok=True)
 FRAME = os.path.join(OUT_DIR, "frame.png")
-OUT = os.path.join(OUT_DIR, "reel.mp4")                                  # latest reel
-ARCHIVE = os.path.join(OUT_DIR, f"reel_{datetime.date.today()}.mp4")     # dated copy
+TODAY = datetime.date.today()
+OUT_SFX = os.path.join(OUT_DIR, "reel.mp4")            # countdown sounds only (Instagram audio goes on top)
+OUT_MUSIC = os.path.join(OUT_DIR, "reel_music.mp4")    # countdown + local music (fallback)
+ARCHIVE_SFX = os.path.join(OUT_DIR, f"reel_{TODAY}.mp4")
+ARCHIVE_MUSIC = os.path.join(OUT_DIR, f"reel_{TODAY}_music.mp4")
+PICK_FILE = "music_pick.json"                          # tells post_reel.py which local track was used
 
 
 # ---- layout settings ----
 W, H = 1080, 1920
 BG = (0, 0, 0)
-SNIP_W = 940          # width of the code image on the canvas
-CARD_RADIUS = 36      # rounded corner size of the code card
-ICON_SIZE = 200       # icon diameter
-ICON_GAP = 300        # distance from the icon's top to the code box
+SNIP_W = 940
+CARD_RADIUS = 36
+ICON_SIZE = 200
+ICON_GAP = 300
 
 
 # ---- border settings ----
-BORDER_COLOR = (75, 139, 190)   # blue; try (255, 255, 255) white or (255, 212, 59) yellow
-CARD_BORDER_W = 4               # code card outline thickness (0 = no outline)
-RING_W = 6                      # logo ring thickness (0 = no ring)
-RING_GAP = 8                    # black gap between the logo and its ring
+BORDER_COLOR = (75, 139, 190)
+CARD_BORDER_W = 4
+RING_W = 6
+RING_GAP = 8
 
 
-# ---- sound settings (tune these by ear) ----
-DUR = 5               # video length in seconds
-TICK_VOL = 0.55       # ticking loudness (0 to 1)
-DING_VOL = 0.6        # ding loudness
-MUSIC_VOL = 0.35      # background music, kept low so the ticks stay clear
-DING_AT = 4.2         # when the ding plays (seconds)
+# ---- sound settings ----
+DUR = 5
+TICK_VOL = 0.55
+DING_VOL = 0.6
+DING_AT = 4.2
+
+
+# ---- local music settings (fallback) ----
+MUSIC_DIR = os.path.join("assets", "music")   # mp3s here; subfolders = moods
+HISTORY_FILE = "music_history.json"
+MUSIC_VOL = 0.22
+SFX_VOL = 1.0
+FADE_IN = 0.4
+FADE_OUT = 1.0
+NORMALIZE = True
+NORM_LUFS = -14
+AUDIO_EXT = (".mp3", ".m4a", ".wav", ".ogg")
 
 
 
 def find_icon():
-    """Use the given icon, else the first png/jpg/jpeg/webp in assets/."""
     if ICON and os.path.exists(ICON):
         return ICON
     for ext in ("png", "jpg", "jpeg", "webp"):
@@ -51,7 +65,6 @@ def find_icon():
 
 
 def circle_icon(path, size):
-    """Center-crop to a square and cut into a circle (works for JPEG too)."""
     im = Image.open(path).convert("RGBA")
     s = min(im.size)
     left, top = (im.width - s) // 2, (im.height - s) // 2
@@ -64,7 +77,6 @@ def circle_icon(path, size):
 
 
 def ring_layer(size, gap, width, color, ss=4):
-    """Smooth circular ring around an icon of `size`, with a transparent gap inside."""
     total = size + 2 * (gap + width)
     t = total * ss
     layer = Image.new("RGBA", (t, t), color + (0,))
@@ -77,7 +89,6 @@ def ring_layer(size, gap, width, color, ss=4):
 
 
 def card_border_layer(w, h, radius, bw, color, ss=4):
-    """Smooth rounded outline that sits just outside a w x h card."""
     tw, th = (w + 2 * bw) * ss, (h + 2 * bw) * ss
     layer = Image.new("RGBA", (tw, th), color + (0,))
     d = ImageDraw.Draw(layer)
@@ -89,10 +100,8 @@ def card_border_layer(w, h, radius, bw, color, ss=4):
 
 
 def make_countdown_wav(path, sr=44100):
-    """Tick-tock every 0.5 s, then a bell 'ding' at DING_AT seconds."""
     total = int(DUR * sr)
     buf = [0.0] * total
-
 
     def add(start_s, length_s, fn):
         s0 = int(start_s * sr)
@@ -100,17 +109,14 @@ def make_countdown_wav(path, sr=44100):
             if s0 + n < total:
                 buf[s0 + n] += fn(n / sr)
 
-
-    for i in range(8):                          # ticks at 0.0, 0.5 ... 3.5 s
-        freq = 1500 if i % 2 == 0 else 1000     # tick, then a lower tock
+    for i in range(8):
+        freq = 1500 if i % 2 == 0 else 1000
         add(i * 0.5, 0.05,
             lambda t, f=freq: TICK_VOL * math.exp(-t / 0.008) * math.sin(2 * math.pi * f * t))
 
-
-    add(DING_AT, 0.8,                           # bell: a note plus an octave above
+    add(DING_AT, 0.8,
         lambda t: DING_VOL * math.exp(-t / 0.22) *
         (math.sin(2 * math.pi * 1318.5 * t) + 0.5 * math.sin(2 * math.pi * 2637 * t)) / 1.5)
-
 
     with wave.open(path, "wb") as w:
         w.setnchannels(1)
@@ -121,28 +127,88 @@ def make_countdown_wav(path, sr=44100):
 
 
 
+# ---------- local music library (fallback) ----------
+def list_tracks():
+    found = {}
+    for root, _, files in os.walk(MUSIC_DIR):
+        for f in files:
+            if f.lower().endswith(AUDIO_EXT):
+                full = os.path.join(root, f)
+                tid = os.path.relpath(full, MUSIC_DIR).replace(os.sep, "/")
+                mood = tid.split("/")[0].lower() if "/" in tid else ""
+                found[tid] = mood
+    return found
+
+
+
+def load_history():
+    try:
+        h = json.load(open(HISTORY_FILE, encoding="utf-8"))
+    except Exception:
+        h = {}
+    h.setdefault("cycle", [])
+    h.setdefault("log", [])
+    return h
+
+
+
+def wanted_mood():
+    mood = os.environ.get("MUSIC_MOOD")
+    if not mood:
+        try:
+            mood = json.load(open("today.json", encoding="utf-8-sig")).get("mood")
+        except Exception:
+            mood = None
+    return mood.strip().lower() if mood else None
+
+
+
+def pick_music():
+    """Returns (track id or None, mood label). Does NOT save history; post_reel.py does that."""
+    tracks = list_tracks()
+    hist = load_history()
+    if not tracks:
+        return None, ""
+
+    cycle = [t for t in hist["cycle"] if t in tracks]
+
+    mood = wanted_mood()
+    pool = list(tracks)
+    if mood:
+        pool = [t for t, m in tracks.items() if m in (mood, "")]
+        if not pool:
+            print(f"No tracks for mood '{mood}', using the whole library.")
+            pool = list(tracks)
+            mood = None
+
+    eligible = [t for t in pool if t not in cycle]
+    if not eligible:
+        print("All tracks in this pool were used, starting a new cycle.")
+        eligible = list(pool)
+        last = next((e["track"] for e in reversed(hist["log"]) if e.get("track")), None)
+        if len(eligible) > 1 and last in eligible:
+            eligible.remove(last)
+
+    return random.choice(eligible), (mood or "any")
+
+
+
 # ---- build the 1080x1920 frame ----
 snip = Image.open(SRC).convert("RGB")
 scale = SNIP_W / snip.width
 snip = snip.resize((SNIP_W, int(snip.height * scale)), Image.LANCZOS)
 
-
 mask = Image.new("L", snip.size, 0)
 ImageDraw.Draw(mask).rounded_rectangle((0, 0, *snip.size), radius=CARD_RADIUS, fill=255)
-
 
 canvas = Image.new("RGB", (W, H), BG)
 x = (W - snip.width) // 2
 y = (H - snip.height) // 2 + 60
 
-
-# card outline first, then the card on top of it
 if CARD_BORDER_W > 0:
-    border = card_border_layer(snip.width, snip.height, CARD_RADIUS,
-                               CARD_BORDER_W, BORDER_COLOR)
+    border = card_border_layer(snip.width, snip.height, CARD_RADIUS, CARD_BORDER_W, BORDER_COLOR)
     canvas.paste(border, (x - CARD_BORDER_W, y - CARD_BORDER_W), border)
 canvas.paste(snip, (x, y), mask)
-
 
 icon_path = find_icon()
 icon_top = y - ICON_GAP
@@ -161,52 +227,62 @@ else:
     d.ellipse((cx - 100, cy - 100, cx + 100, cy + 100), fill=(55, 118, 171))
     d.text((cx - 55, cy - 30), "</>", fill="white", font_size=64)
 
-
 canvas.save(FRAME)
 
 
-# ---- sound: countdown + (optional) music ----
+# ---- sound ----
 sfx = os.path.join(tempfile.gettempdir(), "countdown_sfx.wav")
 make_countdown_wav(sfx)
 
-
-tracks = sorted(glob.glob(os.path.join("assets", "music", "*.mp3")))
-music = tracks[datetime.date.today().toordinal() % len(tracks)] if tracks else None
-print("Music:", music or "none (countdown sound only)")
-
-
 VIDEO_FILTER = "[0:v]scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]"
+STEREO = "aformat=sample_rates=44100:channel_layouts=stereo"
+
+ENCODE = ["-t", str(DUR), "-r", "30",
+          "-c:v", "libx264", "-preset", "slow", "-tune", "stillimage",
+          "-crf", "12", "-profile:v", "high", "-level", "4.2",
+          "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+          "-c:a", "aac", "-b:a", "128k", "-ar", "44100",
+          "-movflags", "+faststart"]
 
 
-cmd = ["ffmpeg", "-y", "-loglevel", "error",
-       "-loop", "1", "-framerate", "30", "-i", FRAME]
+
+def render(out_path, music=None):
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-framerate", "30", "-i", FRAME]
+    if music:
+        cmd += ["-stream_loop", "-1", "-i", music, "-i", sfx]
+        norm = f"loudnorm=I={NORM_LUFS}:TP=-2:LRA=11,aresample=44100,{STEREO}," if NORMALIZE else ""
+        fc = (
+            VIDEO_FILTER + ";"
+            f"[1:a]{STEREO},{norm}volume={MUSIC_VOL},"
+            f"afade=t=in:st=0:d={FADE_IN},afade=t=out:st={DUR - FADE_OUT}:d={FADE_OUT}[m];"
+            f"[2:a]{STEREO},volume={SFX_VOL}[s];"
+            "[m][s]amix=inputs=2:duration=longest:dropout_transition=0,volume=2,"
+            "alimiter=limit=0.95[a]"
+        )
+    else:
+        cmd += ["-i", sfx]
+        fc = VIDEO_FILTER + f";[1:a]volume={SFX_VOL}[a]"
+    cmd += ["-filter_complex", fc, "-map", "[v]", "-map", "[a]"] + ENCODE + [out_path]
+    subprocess.run(cmd, check=True)
 
 
-if music:
-    cmd += ["-stream_loop", "-1", "-i", music, "-i", sfx]
-    fc = (
-        VIDEO_FILTER + ";"
-        f"[1:a]volume={MUSIC_VOL},afade=t=in:d=0.3,afade=t=out:st={DING_AT}:d=0.8[m];"
-        "[m][2:a]amix=inputs=2:duration=longest:dropout_transition=0,volume=2,"
-        "alimiter=limit=0.95[a]"
-    )
+
+# 1) countdown sounds only: used when Instagram trending audio is attached
+render(OUT_SFX)
+shutil.copyfile(OUT_SFX, ARCHIVE_SFX)
+print("Video (sound effects only) ->", ARCHIVE_SFX)
+
+# 2) fallback: countdown + a local library track
+track, mood_label = pick_music()
+if track:
+    music_path = os.path.join(MUSIC_DIR, *track.split("/"))
+    print(f"Fallback music: {track}  (mood: {mood_label})")
+    render(OUT_MUSIC, music_path)
 else:
-    cmd += ["-i", sfx]
-    fc = VIDEO_FILTER + ";[1:a]anull[a]"
+    print("No local music files. The fallback video will have the countdown sound only.")
+    shutil.copyfile(OUT_SFX, OUT_MUSIC)
+shutil.copyfile(OUT_MUSIC, ARCHIVE_MUSIC)
+print("Video (fallback) ->", ARCHIVE_MUSIC)
 
-
-cmd += ["-filter_complex", fc,
-        "-map", "[v]", "-map", "[a]",
-        "-t", str(DUR), "-r", "30",
-        "-c:v", "libx264", "-preset", "slow", "-tune", "stillimage",
-        "-crf", "12", "-profile:v", "high", "-level", "4.2",
-        "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
-        "-c:a", "aac", "-b:a", "128k", "-ar", "44100",
-        "-movflags", "+faststart", OUT]
-
-
-subprocess.run(cmd, check=True)
-
-
-shutil.copyfile(OUT, ARCHIVE)     # keep a dated copy of each day's reel
-print("done ->", OUT)
+json.dump({"track": track, "mood": mood_label}, open(PICK_FILE, "w", encoding="utf-8"))
+print("done")
