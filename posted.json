@@ -61,5 +61,12 @@
     "caption": "Can you guess what this prints? Drop your answer below! 🤔",
     "output": "False",
     "media_id": "18118815638612877"
+  },
+  {
+    "date": "2026-12-14",
+    "code": "# Guess the output\n\nx = [1, 2, 3]\nprint(x * 0)",
+    "caption": "What does multiplying a list by zero give us? 🤔 Drop your guess in the comments!",
+    "output": "[]",
+    "media_id": "18114184816916930"
   }
 ]
