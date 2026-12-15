@@ -68,5 +68,15 @@
     "caption": "What does multiplying a list by zero give us? 🤔 Drop your guess in the comments!",
     "output": "[]",
     "media_id": "18114184816916930"
+  },
+  {
+    "date": "2026-12-15",
+    "code": "# Guess the output\n\na = \"10\"\nb = 5\nprint(int(a > str(b)))",
+    "caption": "Can you guess what this prints? Drop your answer in the comments! 🤔",
+    "output": "0",
+    "media_id": "18151908790590947",
+    "music_source": "instagram",
+    "audio_id": "1886031459263365",
+    "audio_title": "Suit Salwar Ma"
   }
 ]
