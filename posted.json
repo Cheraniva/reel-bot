@@ -78,5 +78,15 @@
     "music_source": "instagram",
     "audio_id": "1886031459263365",
     "audio_title": "Suit Salwar Ma"
+  },
+  {
+    "date": "2026-12-16",
+    "code": "# Guess the output\n\na = 5\nb = 3\nprint(a is b == False)",
+    "caption": "What does this Python comparison evaluate to? 🤔 Drop your guess in the comments!",
+    "output": "False",
+    "media_id": "17919754146560897",
+    "music_source": "instagram",
+    "audio_id": "4842782075949240",
+    "audio_title": "Shady"
   }
 ]
