@@ -26,7 +26,7 @@ jobs:
       GITHUB_REPO: ${{ github.repository }}
       GITHUB_BRANCH: main
       USE_IG_AUDIO: "1"
-      IG_AUDIO_VOLUME: "25"
+      IG_AUDIO_VOLUME: "10"
       IG_VIDEO_VOLUME: "100"
       PYTHONUNBUFFERED: "1"
       PYTHONIOENCODING: "utf-8"
