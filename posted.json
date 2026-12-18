@@ -88,5 +88,15 @@
     "music_source": "instagram",
     "audio_id": "4842782075949240",
     "audio_title": "Shady"
+  },
+  {
+    "date": "2026-12-18",
+    "code": "# Guess the output\n\na = \"hello\"\nb = \"world\"\nprint(a < b)",
+    "caption": "Comment the output....\n\n#pythonprogram\n#pythonbasics\n#pythonquizess\n#viralprogramming",
+    "output": "True",
+    "media_id": "18055146647821619",
+    "music_source": "instagram",
+    "audio_id": "40531690823144406",
+    "audio_title": "Maai"
   }
 ]
