@@ -98,5 +98,15 @@
     "music_source": "instagram",
     "audio_id": "40531690823144406",
     "audio_title": "Maai"
+  },
+  {
+    "date": "2026-12-19",
+    "code": "# Guess the output\n\nx = [5]\ny = x\nx += [1]\nprint(len(y))",
+    "caption": "Comment the output....\n\n#pythonprogram\n#pythonbasics\n#pythonquizess\n#viralprogramming",
+    "output": "2",
+    "media_id": "18151716811582060",
+    "music_source": "instagram",
+    "audio_id": "2466389047524210",
+    "audio_title": "Bhagwan Kahe Chhin Lihala"
   }
 ]
