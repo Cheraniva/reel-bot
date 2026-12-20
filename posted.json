@@ -108,5 +108,15 @@
     "music_source": "instagram",
     "audio_id": "2466389047524210",
     "audio_title": "Bhagwan Kahe Chhin Lihala"
+  },
+  {
+    "date": "2026-12-20",
+    "code": "# Guess the output\n\na = 2\nb = 3\nprint(a < b < 4)",
+    "caption": "Comment the output....\n\n#pythonprogram\n#pythonbasics\n#pythonquizess\n#viralprogramming",
+    "output": "True",
+    "media_id": "18134030710852469",
+    "music_source": "instagram",
+    "audio_id": "946431237131835",
+    "audio_title": "Kankwe (feat. Labi)"
   }
 ]
