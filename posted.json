@@ -118,5 +118,15 @@
     "music_source": "instagram",
     "audio_id": "946431237131835",
     "audio_title": "Kankwe (feat. Labi)"
+  },
+  {
+    "date": "2026-12-21",
+    "code": "# Guess the output\n\nx = 2\ny = 3\nprint(x ** y == y ** x)",
+    "caption": "Comment the output....\n\n#pythonprogram\n#pythonbasics\n#pythonquizess\n#viralprogramming",
+    "output": "False",
+    "media_id": "17925131739243531",
+    "music_source": "instagram",
+    "audio_id": "835764278062951",
+    "audio_title": "Última Noche"
   }
 ]

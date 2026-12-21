@@ -4,7 +4,8 @@
   "ig_recent": [
     "40531690823144406",
     "2466389047524210",
-    "946431237131835"
+    "946431237131835",
+    "835764278062951"
   ],
   "ig_log": [
     {
@@ -24,6 +25,12 @@
       "audio_id": "946431237131835",
       "title": "Kankwe (feat. Labi)",
       "artist": "Afro Sound Machine"
+    },
+    {
+      "date": "2026-12-21",
+      "audio_id": "835764278062951",
+      "title": "Última Noche",
+      "artist": "Kolektivo"
     }
   ]
 }
