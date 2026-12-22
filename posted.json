@@ -128,5 +128,15 @@
     "music_source": "instagram",
     "audio_id": "835764278062951",
     "audio_title": "Última Noche"
+  },
+  {
+    "date": "2026-12-22",
+    "code": "# Guess the output\n\na = 10\nb = -2\nprint(a % b)",
+    "caption": "Comment the output....\n\n#pythonprogram\n#pythonbasics\n#pythonquizess\n#viralprogramming",
+    "output": "0",
+    "media_id": "18461728204123096",
+    "music_source": "instagram",
+    "audio_id": "1886547135033586",
+    "audio_title": "Mayatma (Instrumental)"
   }
 ]
