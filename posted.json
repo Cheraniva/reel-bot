@@ -138,5 +138,15 @@
     "music_source": "instagram",
     "audio_id": "1886547135033586",
     "audio_title": "Mayatma (Instrumental)"
+  },
+  {
+    "date": "2026-12-23",
+    "code": "# Guess the output\n\na = 7\nb = 2\nprint(a // b == a / b)",
+    "caption": "Comment the output....\n\n#pythonprogram\n#pythonbasics\n#pythonquizess\n#viralprogramming",
+    "output": "False",
+    "media_id": "18008663253001203",
+    "music_source": "instagram",
+    "audio_id": "1889338935622783",
+    "audio_title": "Malak Ujjad Lage"
   }
 ]
