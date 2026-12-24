@@ -148,5 +148,15 @@
     "music_source": "instagram",
     "audio_id": "1889338935622783",
     "audio_title": "Malak Ujjad Lage"
+  },
+  {
+    "date": "2026-12-24",
+    "code": "# Guess the output\n\na = 1\nb = 2\nc = 3\nprint(a == b != c)",
+    "caption": "Comment the output....\n\n#pythonprogram\n#pythonbasics\n#pythonquizess\n#viralprogramming",
+    "output": "False",
+    "media_id": "18076716785609123",
+    "music_source": "instagram",
+    "audio_id": "1910868740098355",
+    "audio_title": "Good Night"
   }
 ]
