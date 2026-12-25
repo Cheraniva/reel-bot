@@ -158,5 +158,15 @@
     "music_source": "instagram",
     "audio_id": "1910868740098355",
     "audio_title": "Good Night"
+  },
+  {
+    "date": "2026-12-25",
+    "code": "# Guess the output\n\na = 4\nb = 2\nprint(a / b)",
+    "caption": "Comment the output....\n\n#pythonprogram\n#pythonbasics\n#pythonquizess\n#viralprogramming",
+    "output": "2.0",
+    "media_id": "17880065952595013",
+    "music_source": "instagram",
+    "audio_id": "967182757910991",
+    "audio_title": "Before I Go (Instrumental)"
   }
 ]
