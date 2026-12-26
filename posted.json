@@ -168,5 +168,15 @@
     "music_source": "instagram",
     "audio_id": "967182757910991",
     "audio_title": "Before I Go (Instrumental)"
+  },
+  {
+    "date": "2026-12-26",
+    "code": "# Guess the output\n\na = 2\nb = \"3\"\nprint(a * b)",
+    "caption": "Comment the output....\n\n#pythonprogram\n#pythonbasics\n#pythonquizess\n#viralprogramming",
+    "output": "33",
+    "media_id": "18125055191054921",
+    "music_source": "instagram",
+    "audio_id": "1500192384794105",
+    "audio_title": "Ganjwa Fuko Hiyo"
   }
 ]
