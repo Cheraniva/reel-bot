@@ -178,5 +178,15 @@
     "music_source": "instagram",
     "audio_id": "1500192384794105",
     "audio_title": "Ganjwa Fuko Hiyo"
+  },
+  {
+    "date": "2026-12-27",
+    "code": "# Guess the output\n\na = 1\nb = 2\nc = True\nprint(a + b * c)",
+    "caption": "Comment the output....\n\n#pythonprogram\n#pythonbasics\n#pythonquizess\n#viralprogramming",
+    "output": "3",
+    "media_id": "18137593588786791",
+    "music_source": "instagram",
+    "audio_id": "1490165049224552",
+    "audio_title": "Naya Saal Me Bhaukal"
   }
 ]
