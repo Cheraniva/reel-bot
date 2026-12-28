@@ -188,5 +188,15 @@
     "music_source": "instagram",
     "audio_id": "1490165049224552",
     "audio_title": "Naya Saal Me Bhaukal"
+  },
+  {
+    "date": "2026-12-28",
+    "code": "# Guess the output\n\na = 3\nb = 4\nprint(a, b := a + 2, b)",
+    "caption": "Comment the output....\n\n#pythonprogram\n#pythonbasics\n#pythonquizess\n#viralprogramming",
+    "output": "3 5 5",
+    "media_id": "18120454034522671",
+    "music_source": "instagram",
+    "audio_id": "526784415565569",
+    "audio_title": "Time Is A Circle"
   }
 ]
