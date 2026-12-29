@@ -198,5 +198,15 @@
     "music_source": "instagram",
     "audio_id": "526784415565569",
     "audio_title": "Time Is A Circle"
+  },
+  {
+    "date": "2026-12-29",
+    "code": "# Guess the output\n\na = \"ha\"\nb = a * 3\nc = len(b)\nprint(c)",
+    "caption": "Comment the output....\n\n#pythonprogram\n#pythonbasics\n#pythonquizess\n#viralprogramming",
+    "output": "6",
+    "media_id": "18204098302384954",
+    "music_source": "instagram",
+    "audio_id": "2153034425328312",
+    "audio_title": "Khet Bech Ke Jamaanat Karaibo"
   }
 ]
