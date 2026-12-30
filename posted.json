@@ -208,5 +208,15 @@
     "music_source": "instagram",
     "audio_id": "2153034425328312",
     "audio_title": "Khet Bech Ke Jamaanat Karaibo"
+  },
+  {
+    "date": "2026-12-30",
+    "code": "# Guess the output\n\na = 10\nb = 3\nprint(a ^ b)",
+    "caption": "Comment the output....\n\n#pythonprogram\n#pythonbasics\n#pythonquizess\n#viralprogramming",
+    "output": "9",
+    "media_id": "18462389377127645",
+    "music_source": "instagram",
+    "audio_id": "780628440081067",
+    "audio_title": "Summer Sunmool (Instrumental)"
   }
 ]
