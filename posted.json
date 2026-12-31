@@ -218,5 +218,15 @@
     "music_source": "instagram",
     "audio_id": "780628440081067",
     "audio_title": "Summer Sunmool (Instrumental)"
+  },
+  {
+    "date": "2026-12-31",
+    "code": "# Guess the output\n\na = 3\nb = 4\nc = a\na = b\nb = c\nprint(a, b)",
+    "caption": "Comment the output....\n\n#pythonprogram\n#pythonbasics\n#pythonquizess\n#viralprogramming",
+    "output": "4 3",
+    "media_id": "18121641998326046",
+    "music_source": "instagram",
+    "audio_id": "2785972345167410",
+    "audio_title": "Anguri Me Penhale Bani"
   }
 ]
