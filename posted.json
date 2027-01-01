@@ -228,5 +228,15 @@
     "music_source": "instagram",
     "audio_id": "2785972345167410",
     "audio_title": "Anguri Me Penhale Bani"
+  },
+  {
+    "date": "2027-01-01",
+    "code": "# Guess the output\n\na = 1\nb = 2\nprint(-a - b)",
+    "caption": "Comment the output....\n\n#pythonprogram\n#pythonbasics\n#pythonquizess\n#viralprogramming",
+    "output": "-3",
+    "media_id": "18117545893886884",
+    "music_source": "instagram",
+    "audio_id": "1886867092631150",
+    "audio_title": "Jab Main Aise Aankh Maaroon"
   }
 ]
