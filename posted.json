@@ -238,5 +238,15 @@
     "music_source": "instagram",
     "audio_id": "1886867092631150",
     "audio_title": "Jab Main Aise Aankh Maaroon"
+  },
+  {
+    "date": "2027-01-02",
+    "code": "# Guess the output\n\na = 5\nb = 2\nprint(a // 2 == a / 2)",
+    "caption": "Comment the output....\n\n#pythonprogram\n#pythonbasics\n#pythonquizess\n#viralprogramming",
+    "output": "False",
+    "media_id": "18191661199422628",
+    "music_source": "instagram",
+    "audio_id": "29970524829208122",
+    "audio_title": "Sabase Pahale Happy New Year Mere Mammy Papa Ko (feat. Editor Anil kushwah)"
   }
 ]
